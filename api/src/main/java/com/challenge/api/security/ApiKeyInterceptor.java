@@ -16,6 +16,8 @@ import org.springframework.web.servlet.HandlerInterceptor;
 @Component
 public class ApiKeyInterceptor implements HandlerInterceptor {
     private static final String HEADER = "X-API-Key";
+
+    // TODO: make sure to set the runtime environment variable for the API_SECURITY_KEY
     private final byte[] expectedKey = System.getenv("API_SECURITY_KEY") == null
             ? new byte[0]
             : System.getenv("API_SECURITY_KEY").getBytes(StandardCharsets.UTF_8);
